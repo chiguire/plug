@@ -28,6 +28,10 @@ else()
     message(STATUS "Build Type : None")
 endif()
 
+if( WIN32 )
+    # Place the application at the top level of the (portable) installation
+    set(CMAKE_INSTALL_BINDIR "." CACHE PATH "User executables")
+endif()
 include(GNUInstallDirs)
 
 if( PLUG_LTO )
@@ -40,6 +44,7 @@ endif()
 
 include(Sanitizer)
 include(Install)
+include(Package)
 include(Template)
 include(ClangFormat)
 

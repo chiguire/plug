@@ -12,6 +12,6 @@ if( NOT WIN32 )
     install(FILES ${CMAKE_SOURCE_DIR}/cmake/mustang-plug.svg
             DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/icons/hicolor/scalable/apps/
             )
-endif()
 
-install(EXPORT plug-config DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/plug)
+    install(EXPORT plug-config DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/plug)
+endif()

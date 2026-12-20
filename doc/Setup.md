@@ -39,15 +39,20 @@ cmake --build build
 cmake --build build --target unittest
 ```
 
-The application is `build\src\plug.exe`. To get a standalone directory including all required libraries:
+The application is `build\src\plug.exe`.
+
+To create a portable ZIP package (`plug-<version>-win64.zip`) including all required libraries:
 
 ```bat
-cmake --install build --prefix <directory>
+cd build
+cpack
 ```
 
 ### USB driver
 
-*libusb* needs the amplifier to use the *WinUSB* driver, which can be assigned with [Zadig](https://zadig.akeo.ie/). Other software relying on the default driver (e.g. FUSE) may not find the amplifier until the original driver is restored in the Device Manager.
+No additional driver is required, the amplifier works with the default Windows driver (tested with a Mustang I/II v2).
+
+Updating the amplifier firmware is disabled on Windows, as it is untested.
 
 ## Development dependencies
 

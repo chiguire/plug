@@ -18,6 +18,10 @@ target_link_libraries(plug
 install(TARGETS plug EXPORT plug-config DESTINATION ${CMAKE_INSTALL_BINDIR})
 
 if( WIN32 )
+    # Application icon and version information
+    configure_file(${TEMPLATE_DIR}/plug.rc.in ${GENERATED_DIR}/plug.rc @ONLY)
+    target_sources(plug PRIVATE ${GENERATED_DIR}/plug.rc)
+
     # Qt loads its plugins at runtime, thus they have to be placed next to the application
     add_custom_command(TARGET plug POST_BUILD
                         COMMAND ${CMAKE_COMMAND} -E make_directory
