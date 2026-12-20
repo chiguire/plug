@@ -43,17 +43,29 @@ include(Install)
 include(Template)
 include(ClangFormat)
 
-add_compile_options(-Wall
-                    -Wextra
-                    -pedantic
-                    -pedantic-errors
-                    -Werror
-                    -Wshadow
-                    -Wold-style-cast
-                    -Wnull-dereference
-                    -Wnon-virtual-dtor
-                    -Woverloaded-virtual
-                    )
+if( MSVC )
+    add_compile_options(/W4
+                        /WX
+                        /permissive-
+                        /utf-8
+                        /Zc:__cplusplus
+                        /wd4244 # Implicit narrowing, equivalent to -Wconversion (not enabled for GCC / Clang either)
+                        /wd4267
+                        )
+    add_compile_definitions(_CRT_SECURE_NO_WARNINGS NOMINMAX)
+else()
+    add_compile_options(-Wall
+                        -Wextra
+                        -pedantic
+                        -pedantic-errors
+                        -Werror
+                        -Wshadow
+                        -Wold-style-cast
+                        -Wnull-dereference
+                        -Wnon-virtual-dtor
+                        -Woverloaded-virtual
+                        )
+endif()
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

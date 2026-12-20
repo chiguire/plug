@@ -27,6 +27,28 @@ sudo apt-get install \
     libusb-1.0-0-dev
 ```
 
+## Windows
+
+Requires Visual Studio 2022 or later with the *Desktop development with C++* workload, including the *vcpkg package manager* component. The dependencies are listed in `vcpkg.json` and built automatically on the first configure, which can take a while because of Qt.
+
+In a *x64 Native Tools Command Prompt*:
+
+```bat
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="%VCINSTALLDIR%vcpkg\scripts\buildsystems\vcpkg.cmake"
+cmake --build build
+cmake --build build --target unittest
+```
+
+The application is `build\src\plug.exe`. To get a standalone directory including all required libraries:
+
+```bat
+cmake --install build --prefix <directory>
+```
+
+### USB driver
+
+*libusb* needs the amplifier to use the *WinUSB* driver, which can be assigned with [Zadig](https://zadig.akeo.ie/). Other software relying on the default driver (e.g. FUSE) may not find the amplifier until the original driver is restored in the Device Manager.
+
 ## Development dependencies
 
 For development [*Google Test*](https://github.com/google/googletest) (`gtest`) is needed for testing.
